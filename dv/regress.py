@@ -39,7 +39,8 @@ def command(argv, cwd, log, *, timeout=SIM_TIMEOUT):
     log.parent.mkdir(parents=True, exist_ok=True)
     try:
         child = subprocess.run(
-            [str(arg) for arg in argv], cwd=cwd, stdout=subprocess.PIPE,
+            [arg.as_posix() if isinstance(arg, Path) else str(arg) for arg in argv],
+            cwd=cwd, stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT, encoding="utf-8", errors="replace",
             timeout=max(0.1, min(timeout, DEADLINE - time.monotonic())), check=False,
         )

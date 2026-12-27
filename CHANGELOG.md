@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.7] - 2026-12-27
+
+### Fixed
+
+- Normalize filesystem arguments for Questa elaboration and simulation on Windows.
+
+### Changed
+
+- Record the passing sparse GEMM regression and coverage for ARR 8 and ARR 16.
+
 ## [0.1.6] - 2026-12-27
 
 ### Removed

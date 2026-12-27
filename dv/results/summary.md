@@ -1,8 +1,8 @@
 # SGEMM DV Regression Summary
 
-Sign-off status **OPEN**.
+Sign-off status **PASS**.
 
-RTL simulations passed 0, failed 0, blocked 54.
+RTL simulations passed 54, failed 0, blocked 0.
 Host pytest and vector generation **PASS**.
 Questa DV syntax/lint **PASS**.
 Traceability **PASS**.
@@ -11,146 +11,132 @@ Traceability **PASS**.
 
 | Test | Configuration | Seed | Result | Evidence |
 |---|---|---:|---|---|
-| T01 | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T02 | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T03 | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T04 | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T05 | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T06 selfcheck | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T07 | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 2 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 3 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 4 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 5 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 6 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 7 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 8 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 9 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr8 | 10 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 2 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 3 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 4 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 5 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 6 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 7 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 8 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 9 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr8 | 10 | BLOCKED | rtl/rtl.f is absent |
-| T01 | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T02 | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T03 | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T04 | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T05 | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T06 selfcheck | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T07 | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 2 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 3 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 4 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 5 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 6 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 7 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 8 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 9 | BLOCKED | rtl/rtl.f is absent |
-| T08 | arr16 | 10 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 2 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 3 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 4 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 5 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 6 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 7 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 8 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 9 | BLOCKED | rtl/rtl.f is absent |
-| T09 | arr16 | 10 | BLOCKED | rtl/rtl.f is absent |
-| T06 selfcheck | arr8 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T06 selfcheck | arr16 | 1 | BLOCKED | rtl/rtl.f is absent |
-| T10 toolchain | arr8 | — | BLOCKED | compile and lint |
-| T10 toolchain | arr16 | — | BLOCKED | compile and lint |
+| T01 | arr8 | 1 | PASS | sim_out\runs\arr8\T01_1\batch\vsim.log |
+| T02 | arr8 | 1 | PASS | sim_out\runs\arr8\T02_1\batch\vsim.log |
+| T03 | arr8 | 1 | PASS | sim_out\runs\arr8\T03_1\batch\vsim.log |
+| T04 | arr8 | 1 | PASS | sim_out\runs\arr8\T04_1\batch\vsim.log |
+| T05 | arr8 | 1 | PASS | sim_out\runs\arr8\T05_1\batch\vsim.log |
+| T06 | arr8 | 1 | PASS | sim_out\runs\arr8\T06_1\batch\vsim.log |
+| T07 | arr8 | 1 | PASS | sim_out\runs\arr8\T07_1\batch\vsim.log |
+| T08 | arr8 | 1 | PASS | sim_out\runs\arr8\T08_1\batch\vsim.log |
+| T08 | arr8 | 2 | PASS | sim_out\runs\arr8\T08_2\batch\vsim.log |
+| T08 | arr8 | 3 | PASS | sim_out\runs\arr8\T08_3\batch\vsim.log |
+| T08 | arr8 | 4 | PASS | sim_out\runs\arr8\T08_4\batch\vsim.log |
+| T08 | arr8 | 5 | PASS | sim_out\runs\arr8\T08_5\batch\vsim.log |
+| T08 | arr8 | 6 | PASS | sim_out\runs\arr8\T08_6\batch\vsim.log |
+| T08 | arr8 | 7 | PASS | sim_out\runs\arr8\T08_7\batch\vsim.log |
+| T08 | arr8 | 8 | PASS | sim_out\runs\arr8\T08_8\batch\vsim.log |
+| T08 | arr8 | 9 | PASS | sim_out\runs\arr8\T08_9\batch\vsim.log |
+| T08 | arr8 | 10 | PASS | sim_out\runs\arr8\T08_10\batch\vsim.log |
+| T09 | arr8 | 1 | PASS | sim_out\runs\arr8\T09_1\batch\vsim.log |
+| T09 | arr8 | 2 | PASS | sim_out\runs\arr8\T09_2\batch\vsim.log |
+| T09 | arr8 | 3 | PASS | sim_out\runs\arr8\T09_3\batch\vsim.log |
+| T09 | arr8 | 4 | PASS | sim_out\runs\arr8\T09_4\batch\vsim.log |
+| T09 | arr8 | 5 | PASS | sim_out\runs\arr8\T09_5\batch\vsim.log |
+| T09 | arr8 | 6 | PASS | sim_out\runs\arr8\T09_6\batch\vsim.log |
+| T09 | arr8 | 7 | PASS | sim_out\runs\arr8\T09_7\batch\vsim.log |
+| T09 | arr8 | 8 | PASS | sim_out\runs\arr8\T09_8\batch\vsim.log |
+| T09 | arr8 | 9 | PASS | sim_out\runs\arr8\T09_9\batch\vsim.log |
+| T09 | arr8 | 10 | PASS | sim_out\runs\arr8\T09_10\batch\vsim.log |
+| T01 | arr16 | 1 | PASS | sim_out\runs\arr16\T01_1\batch\vsim.log |
+| T02 | arr16 | 1 | PASS | sim_out\runs\arr16\T02_1\batch\vsim.log |
+| T03 | arr16 | 1 | PASS | sim_out\runs\arr16\T03_1\batch\vsim.log |
+| T04 | arr16 | 1 | PASS | sim_out\runs\arr16\T04_1\batch\vsim.log |
+| T05 | arr16 | 1 | PASS | sim_out\runs\arr16\T05_1\batch\vsim.log |
+| T06 | arr16 | 1 | PASS | sim_out\runs\arr16\T06_1\batch\vsim.log |
+| T07 | arr16 | 1 | PASS | sim_out\runs\arr16\T07_1\batch\vsim.log |
+| T08 | arr16 | 1 | PASS | sim_out\runs\arr16\T08_1\batch\vsim.log |
+| T08 | arr16 | 2 | PASS | sim_out\runs\arr16\T08_2\batch\vsim.log |
+| T08 | arr16 | 3 | PASS | sim_out\runs\arr16\T08_3\batch\vsim.log |
+| T08 | arr16 | 4 | PASS | sim_out\runs\arr16\T08_4\batch\vsim.log |
+| T08 | arr16 | 5 | PASS | sim_out\runs\arr16\T08_5\batch\vsim.log |
+| T08 | arr16 | 6 | PASS | sim_out\runs\arr16\T08_6\batch\vsim.log |
+| T08 | arr16 | 7 | PASS | sim_out\runs\arr16\T08_7\batch\vsim.log |
+| T08 | arr16 | 8 | PASS | sim_out\runs\arr16\T08_8\batch\vsim.log |
+| T08 | arr16 | 9 | PASS | sim_out\runs\arr16\T08_9\batch\vsim.log |
+| T08 | arr16 | 10 | PASS | sim_out\runs\arr16\T08_10\batch\vsim.log |
+| T09 | arr16 | 1 | PASS | sim_out\runs\arr16\T09_1\batch\vsim.log |
+| T09 | arr16 | 2 | PASS | sim_out\runs\arr16\T09_2\batch\vsim.log |
+| T09 | arr16 | 3 | PASS | sim_out\runs\arr16\T09_3\batch\vsim.log |
+| T09 | arr16 | 4 | PASS | sim_out\runs\arr16\T09_4\batch\vsim.log |
+| T09 | arr16 | 5 | PASS | sim_out\runs\arr16\T09_5\batch\vsim.log |
+| T09 | arr16 | 6 | PASS | sim_out\runs\arr16\T09_6\batch\vsim.log |
+| T09 | arr16 | 7 | PASS | sim_out\runs\arr16\T09_7\batch\vsim.log |
+| T09 | arr16 | 8 | PASS | sim_out\runs\arr16\T09_8\batch\vsim.log |
+| T09 | arr16 | 9 | PASS | sim_out\runs\arr16\T09_9\batch\vsim.log |
+| T09 | arr16 | 10 | PASS | sim_out\runs\arr16\T09_10\batch\vsim.log |
+| T06 selfcheck | arr8 | 1 | PASS | sim_out\selfcheck\arr8\T06_1\batch\vsim.log |
+| T06 selfcheck | arr16 | 1 | PASS | sim_out\selfcheck\arr16\T06_1\batch\vsim.log |
+| T10 toolchain | arr8 | — | PASS | compile and lint |
+| T10 toolchain | arr16 | — | PASS | compile and lint |
 
 ## Live assertions
 
 | Configuration | Assertion | Attempts | Pass | Fail |
 |---|---|---:|---:|---:|
-| arr8 | A01 | 0 | 0 | 0 |
-| arr8 | A02 | 0 | 0 | 0 |
-| arr8 | A03 | 0 | 0 | 0 |
-| arr8 | A04 | 0 | 0 | 0 |
-| arr8 | A05 | 0 | 0 | 0 |
-| arr8 | A06 | 0 | 0 | 0 |
-| arr8 | A07 | 0 | 0 | 0 |
-| arr8 | A08 | 0 | 0 | 0 |
-| arr16 | A01 | 0 | 0 | 0 |
-| arr16 | A02 | 0 | 0 | 0 |
-| arr16 | A03 | 0 | 0 | 0 |
-| arr16 | A04 | 0 | 0 | 0 |
-| arr16 | A05 | 0 | 0 | 0 |
-| arr16 | A06 | 0 | 0 | 0 |
-| arr16 | A07 | 0 | 0 | 0 |
-| arr16 | A08 | 0 | 0 | 0 |
+| arr8 | A01 | 381 | 381 | 0 |
+| arr8 | A02 | 133529 | 133529 | 0 |
+| arr8 | A03 | 133529 | 133529 | 0 |
+| arr8 | A04 | 133529 | 133529 | 0 |
+| arr8 | A05 | 133910 | 133910 | 0 |
+| arr8 | A06 | 19584 | 19584 | 0 |
+| arr8 | A07 | 381 | 381 | 0 |
+| arr8 | A08 | 20260 | 20260 | 0 |
+| arr16 | A01 | 381 | 381 | 0 |
+| arr16 | A02 | 171634 | 171634 | 0 |
+| arr16 | A03 | 171634 | 171634 | 0 |
+| arr16 | A04 | 171634 | 171634 | 0 |
+| arr16 | A05 | 172015 | 172015 | 0 |
+| arr16 | A06 | 15280 | 15280 | 0 |
+| arr16 | A07 | 381 | 381 | 0 |
+| arr16 | A08 | 28163 | 28163 | 0 |
 
 ## Checker self-test
 
-- arr8 BLOCKED. Assertion failures unavailable. Scoreboard faults caught unavailable.
-- arr16 BLOCKED. Assertion failures unavailable. Scoreboard faults caught unavailable.
+- arr8 PASS. Assertion failures A01=1, A02=1, A03=2, A04=1, A05=1, A06=1, A07=1, A08=1. Scoreboard faults caught 0=1, 1=1, 2=1, 3=1.
+- arr16 PASS. Assertion failures A01=1, A02=1, A03=2, A04=1, A05=1, A06=1, A07=1, A08=1. Scoreboard faults caught 0=1, 1=1, 2=1, 3=1.
 
 ## Coverage
 
-Required detailed bins hit 0/5241.
+Required detailed bins hit 5241/5241.
 
 | Group | Observed bins | Required detailed bins hit |
 |---|---:|---:|
-| C_cfg | 0 | 0/0 |
-| C_cfg_latch | 0 | 0/0 |
-| C_equiv | 0 | 0/2 |
-| C_example | 0 | 0/0 |
+| C_cfg | 2 | 0/0 |
+| C_cfg_latch | 1 | 0/0 |
+| C_equiv | 2 | 2/2 |
+| C_example | 5 | 0/0 |
 | C_guard | 1 | 0/0 |
 | C_host | 1 | 0/0 |
-| C_invalid | 0 | 0/6 |
-| C_known | 0 | 0/0 |
-| C_latency | 0 | 0/0 |
-| C_layout | 0 | 0/0 |
-| C_mode | 0 | 0/0 |
-| C_output | 0 | 0/24 |
-| C_pair | 0 | 0/5120 |
-| C_ports | 0 | 0/0 |
-| C_preserve | 0 | 0/0 |
-| C_read | 0 | 0/4 |
-| C_reset | 0 | 0/6 |
-| C_round | 0 | 0/16 |
-| C_schedule | 0 | 0/6 |
-| C_shape | 0 | 0/12 |
-| C_sign | 0 | 0/9 |
-| C_stress | 0 | 0/0 |
-| C_tail | 0 | 0/6 |
-| C_tools | 1 | 0/0 |
-| C_transition | 0 | 0/4 |
-| C_width | 1 | 0/6 |
-| C_write | 0 | 0/20 |
+| C_invalid | 7 | 6/6 |
+| C_known | 2 | 0/0 |
+| C_latency | 64 | 0/0 |
+| C_layout | 2 | 0/0 |
+| C_mode | 2 | 0/0 |
+| C_output | 29 | 24/24 |
+| C_pair | 5120 | 5120/5120 |
+| C_ports | 2 | 0/0 |
+| C_preserve | 3 | 0/0 |
+| C_read | 4 | 4/4 |
+| C_reset | 65 | 6/6 |
+| C_round | 24 | 16/16 |
+| C_schedule | 6 | 6/6 |
+| C_shape | 78 | 12/12 |
+| C_sign | 9 | 9/9 |
+| C_stress | 1 | 0/0 |
+| C_tail | 28 | 6/6 |
+| C_tools | 3 | 0/0 |
+| C_transition | 8 | 4/4 |
+| C_width | 8 | 6/6 |
+| C_write | 20 | 20/20 |
 
 ### Coverage gaps
 
-- Unhit requirement families C_cfg, C_cfg_latch, C_equiv, C_example, C_invalid, C_known, C_latency, C_layout, C_mode, C_output, C_pair, C_ports, C_preserve, C_read, C_reset, C_round, C_schedule, C_shape, C_sign, C_stress, C_tail, C_transition, C_write.
-- C_equiv: arr16, arr8 (RTL filelist unavailable).
-- C_invalid: k:above, k:zero, m:above, m:zero, n:above, n:zero (RTL filelist unavailable).
-- C_output: 24 named bins; see coverage_holes.json (RTL filelist unavailable).
-- C_pair: 5120 named bins; see coverage_holes.json (RTL filelist unavailable).
-- C_read: burst, busy, defined, done (RTL filelist unavailable).
-- C_reset: early, first_release_start, first_release_valid_after_abort, last, middle, random (RTL filelist unavailable).
-- C_round: neg:above, neg:below, neg:exact, neg:tie_even, neg:tie_odd, pos:above, pos:below, pos:exact, pos:tie_even, pos:tie_odd, shift=0, shift=1, shift=31, shift=32, shift=62, shift=63 (RTL filelist unavailable).
-- C_schedule: accept_invalid, accept_valid, busy, done_err, done_ok, idle (RTL filelist unavailable).
-- C_shape: dense:k:1, dense:k:128, dense:m:1, dense:m:64, dense:n:1, dense:n:64, sparse:k:1, sparse:k:128, sparse:m:1, sparse:m:64, sparse:n:1, sparse:n:64 (RTL filelist unavailable).
-- C_sign: neg:neg, neg:pos, neg:zero, pos:neg, pos:pos, pos:zero, zero:neg, zero:pos, zero:zero (RTL filelist unavailable).
-- C_tail: dense:k_mod=0, dense:k_mod=1, sparse:k_mod=0, sparse:k_mod=1, sparse:k_mod=2, sparse:k_mod=3 (RTL filelist unavailable).
-- C_transition: invalid:invalid, invalid:valid, valid:invalid, valid:valid (RTL filelist unavailable).
-- C_width: bias_wide_neg, bias_wide_pos, mult_max, mult_zero, product_wide, sum_at_least_17_bits (RTL filelist unavailable).
-- C_write: a:busy, a:done, a:idle, a:start, a:start_done, i:busy, i:done, i:idle, i:start, i:start_done, p:busy, p:done, p:idle, p:start, p:start_done, w:busy, w:done, w:idle, w:start, w:start_done (RTL filelist unavailable).
 
 ### Code coverage
 
-- Status: No code coverage. RTL filelist absent.
+- arr8: Branches                       356       356         0         1   100.00%; Conditions                      28        28         0         1   100.00%; Expressions                     59        59         0         1   100.00%; FSM States                       6         6         0         1   100.00%; FSM Transitions                 14        13         1         1    92.85%; Statements                    1223      1219         4         1    99.67%; Toggles                      22094     21902       192         1    99.13%; Total coverage (filtered view): 98.80%
+- arr16: Branches                      1124      1124         0         1   100.00%; Conditions                      28        28         0         1   100.00%; Expressions                     75        75         0         1   100.00%; FSM States                       6         6         0         1   100.00%; FSM Transitions                 14        13         1         1    92.85%; Statements                    4183      4179         4         1    99.90%; Toggles                      81470     81278       192         1    99.76%; Total coverage (filtered view): 98.93%
 
 ## Bugs and limitations
 
