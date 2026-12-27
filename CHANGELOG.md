@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1] - 2026-12-27
+
+### Added
+
+- Exact integer golden model, host pruning and compression, and independent pytest checks.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added
