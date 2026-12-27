@@ -1,0 +1,19 @@
+# Local instructions and reports
+CLAUDE.md
+AGENTS.md
+report.md
+bug_reports/
+
+# Simulation and verification output
+sim_out/
+dv/results/
+work/
+obj_dir/
+transcript
+*.wlf
+*.vcd
+*.log
+
+# Python caches
+__pycache__/
+.pytest_cache/
