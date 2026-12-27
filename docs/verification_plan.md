@@ -4,12 +4,13 @@
 |---|---|
 | Specification | SGEMM-SPEC v1.0 (frozen) |
 | DUT | `sparse_gemm_top` |
-| Revision | 1.0 |
+| Revision | 1.1 |
 | Status | Planned |
 
 | Revision | Change |
 |---|---|
 | 1.0 | Initial full-scope plan |
+| 1.1 | Record tool validation and reset-read open point |
 
 The terms SHALL, SHALL NOT, SHOULD and MAY follow RFC 2119.
 
@@ -33,8 +34,10 @@ DV shall verify the black-box accelerator and §12 host preprocessing. SGEMM-SPE
 | Item | Status |
 |---|---|
 | RTL input | `rtl/rtl.f` was absent at plan creation. DUT compile, simulation, checker injection and code coverage require delivery of the filelist. |
-| Simulator | Questa executables found under the Quartus Lite 25.1 installation. Exact versions and licensed features shall be recorded at validation. |
-| SVA and coverage | Use `assert property` with action and antecedent counters. Check required SVA syntax at compile. Probe Questa coverage and use Verilator coverage if necessary. Record summary percentages only. |
+| Simulator | Questa Altera Starter FPGA Edition 2025.2 compiled the TB and checker with `vlog -lint`, with zero warnings. Verilator 5.054 was identified in MSYS2 UCRT64. |
+| SVA | Run the port checker independently on a §7 timing trace for both ARR values. Matching inputs passed all sampled checks. Corrupted inputs triggered A01–A08. Live DUT elaboration and the scoreboard injection run require the RTL filelist. |
+| Code coverage | Questa accepted `vlog +cover=bcesft` and `vsim -coverage` on the independent checker probe. RTL coverage percentages require assembly of the real DUT. |
+| Host tools | MSYS2 UCRT64 Python with pytest and NumPy ran the arithmetic, preprocessing and vector protocol checks. GNU Make 4.4.1 drove CI. |
 | Unsupported or excluded | UVM, built-in functional coverage, formal, DPI, gate-level, STA, synthesis and FPGA verification. |
 
 ## 3. Traceability matrix
@@ -167,6 +170,7 @@ Sign-off shall require both ARR configurations to pass the full suite, every ass
 |---|---|
 | §5 internal load, swap, skew and post timing | Verify the external deadline and all Y results. Internal boundaries cannot be observed directly. |
 | §8 post-abort and §7.2 TIM-009 Y data | Check control and recovery only until initialized, defined reads resume. |
+| §3.2, §7.2 TIM-004 and §8 reset-time read requests | Specify whether a Y read sampled during reset is accepted. TIM-004 conditions a response on idle busy, and §§3.2 and 8 define reset status and buffer behavior. The suite issues read requests outside reset. |
 | §10 CON-001 synthesizability and internal latch absence | Use permitted lint evidence. Full synthesis and direct internal inspection are outside scope. |
 | §10 CON-004 physical reset implementation | Test observable retention and independence from uninitialized masked words. Physical register reset structure cannot be inspected. |
 | §11 RTL-side basic tests | RTL team acceptance evidence. Isolation precludes opening the RTL-side tests. |

@@ -10,7 +10,7 @@ import random
 
 import pytest
 
-from golden import (
+from .golden import (
     Buffers, Config, Geometry, byte, dense_slots, done_cycle, pack,
     prune_and_compress, prune_group, quantize, round_even, signed,
 )

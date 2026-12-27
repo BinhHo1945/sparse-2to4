@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2] - 2026-12-27
+
+### Added
+
+- Complete ARR8 and ARR16 pin-level suite with exhaustive sparse selectors, protocol stress and reset recovery.
+- Black-box assertions, fault injection, coverage accounting and reproducible Questa regression.
+- Initial sign-off report with the missing RTL filelist recorded.
+
 ## [0.1.1] - 2026-12-27
 
 ### Added
