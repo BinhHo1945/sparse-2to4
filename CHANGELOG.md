@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.9] - 2026-12-27
+
+### Added
+
+- Frozen specification `docs/SPEC.md` (v1.1).
+
+### Changed
+
+- Expand the README with features, layout and verification commands.
+
 ## [0.1.8] - 2026-12-27
 
 ### Changed
