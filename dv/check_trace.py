@@ -12,7 +12,7 @@ from model.vectors import TESTS
 # Read only the specification, verification plan and DV checker sources.
 def validate(root):
     spec = (root / "docs/SPEC.md").read_text(encoding="utf-8-sig")
-    plan = (root / "docs/verification_plan.md").read_text(encoding="utf-8-sig")
+    plan = (root / "docs/VERIFICATION_PLAN.md").read_text(encoding="utf-8-sig")
     sva = (root / "dv/sparse_gemm_sva.sv").read_text(encoding="utf-8-sig")
     tb = (root / "dv/tb_top.sv").read_text(encoding="utf-8-sig")
     spec_ids = set(re.findall(r"(?m)^\| ((?:FUNC|NUM|TIM|ERR|RST|OBS|CON|HOST)-\d{3}) \|", spec))
