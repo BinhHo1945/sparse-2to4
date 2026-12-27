@@ -22,8 +22,6 @@ Tools: Verilator 5.054, GCC and GNU Make from MSYS2 UCRT64, Questa Altera Starte
 
 ```sh
 make -C rtl all              # Verilator -Wall lint and Questa compile, ARR=8 and 16
-make -C rtl_tests test       # basic tests on Verilator and Questa, ARR=8
-make -C rtl_tests test ARR=16
 ```
 
 Build output goes under `sim_out/`.

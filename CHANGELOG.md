@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.6] - 2026-12-27
+
+### Removed
+
+- Temporary RTL bring-up tests; they are not part of the deliverables.
+
 ## [0.1.5] - 2026-12-26
 
 ### Added
