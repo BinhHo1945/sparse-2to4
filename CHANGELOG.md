@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.10] - 2026-12-27
+
+### Changed
+
+- Record the passing SPEC 1.1 RTL regression and confirmed toolchain results in the verification plan.
+
 ## [0.1.9] - 2026-12-27
 
 ### Added

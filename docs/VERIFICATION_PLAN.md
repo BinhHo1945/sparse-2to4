@@ -4,14 +4,15 @@
 |---|---|
 | Specification | SGEMM-SPEC v1.1 (frozen) |
 | DUT | `sparse_gemm_top` |
-| Revision | 1.2 |
-| Status | Planned |
+| Revision | 1.3 |
+| Status | Verification passed for SPEC 1.1 |
 
 | Revision | Change |
 |---|---|
 | 1.0 | Initial full-scope plan |
 | 1.1 | Record tool validation and reset-read open point |
 | 1.2 | Map SPEC 1.1 reset-overlap read behavior |
+| 1.3 | Record the completed RTL regression and environment results |
 
 The terms SHALL, SHALL NOT, SHOULD and MAY follow RFC 2119.
 
@@ -34,10 +35,10 @@ DV shall verify the black-box accelerator and §12 host preprocessing. SGEMM-SPE
 
 | Item | Status |
 |---|---|
-| RTL input | `rtl/rtl.f` was absent at plan creation. DUT compile, simulation, checker injection and code coverage require delivery of the filelist. |
+| RTL input | CI used `rtl/rtl.f` to compile and elaborate the DUT for ARR=8 and ARR=16. All 54 RTL simulation runs passed. |
 | Simulator | Questa Altera Starter FPGA Edition 2025.2 compiled the TB and checker with `vlog -lint`, with zero warnings. Verilator 5.054 was identified in MSYS2 UCRT64. |
-| SVA | Run the port checker independently on a §7 timing trace for both ARR values. Matching inputs passed all sampled checks. Corrupted inputs triggered A01–A08. Live DUT elaboration and the scoreboard injection run require the RTL filelist. |
-| Code coverage | Questa accepted `vlog +cover=bcesft` and `vsim -coverage` on the independent checker probe. RTL coverage percentages require assembly of the real DUT. |
+| SVA and scoreboard | Checker self-tests with the elaborated DUT detected deliberate faults in A01–A08 and in all four scoreboard checks for both array sizes. |
+| Code coverage | Questa collected RTL code coverage through `rtl/rtl.f` for both array sizes. See the [regression summary](../dv/results/summary.md) for the filtered totals and uncovered counts. |
 | Host tools | MSYS2 UCRT64 Python with pytest and NumPy ran the arithmetic, preprocessing and vector protocol checks. GNU Make 4.4.1 drove CI. |
 | Unsupported or excluded | UVM, built-in functional coverage, formal, DPI, gate-level, STA, synthesis and FPGA verification. |
 
