@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.5] - 2026-12-26
+
+### Added
+
+- `rtl_tests/`: basic spec-derived regression (15 cases) for Verilator and Questa.
+
 ## [0.1.4] - 2026-12-26
 
 ### Added
