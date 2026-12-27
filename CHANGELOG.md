@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4] - 2026-12-26
+
+### Added
+
+- RTL of `sparse_gemm_top`: dense and 2:4 sparse modes, ARR 8 and 16, file list `rtl/rtl.f`.
+- `rtl/Makefile` with Verilator lint and Questa compile targets.
+
 ## [0.1.3] - 2026-12-27
 
 ### Changed
