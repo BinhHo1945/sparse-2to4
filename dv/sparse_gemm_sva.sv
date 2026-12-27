@@ -199,10 +199,11 @@ module sparse_gemm_sva #(
         begin passed[5]++; end
     else record_failure(5, "§3.2 controls", 8'h00, {5'b0, $sampled(busy), $sampled(done), $sampled(err)});
 
-    // read_due is registered from the previous sampled request to express E+1.
+    // The reset-cleared read_due requires a released request edge.
+    // Disable at the response edge when reset is asserted (RST-007).
     A06: assert property (@(posedge clk) disable iff (!rst_n) read_due |-> !$isunknown(y_rd_data))
         begin if ($sampled(rst_n) && $sampled(read_due)) passed[6]++; end
-    else record_failure(6, "§7 TIM-004", 8'h00, {7'b0, $isunknown($sampled(y_rd_data))});
+    else record_failure(6, "§7 TIM-004 / §8 RST-007", 8'h00, {7'b0, $isunknown($sampled(y_rd_data))});
 
     // Guard the stimulus contract rather than testing undefined DUT behavior.
     A07: assert property (@(posedge clk) !rst_n |-> {a_wr_en, w_wr_en, i_wr_en, p_wr_en} === 4'b0000)

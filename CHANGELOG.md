@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.8] - 2026-12-27
+
+### Changed
+
+- Verify Y reads across either reset-overlap edge and recovery under SGEMM-SPEC 1.1.
+
 ## [0.1.7] - 2026-12-27
 
 ### Fixed

@@ -137,6 +137,10 @@ class Trace:
         if done and not err:
             self.y.update(op.final)
         if not rst:
+            if read is not None:
+                self.mark("C_read", "reset_at_request")
+            if self.readback is not None:
+                self.mark("C_read", "reset_at_response")
             if busy:
                 self.y.clear()
                 self.buf = Buffers()
@@ -154,6 +158,8 @@ class Trace:
                 raise ValueError(f"Read of unknown Y at trace edge {self.cycle}, address {read}")
             self.readback = (read, self.y[read])
             self.mark("C_read", "defined")
+            if self.was_reset:
+                self.mark("C_read", "first_after_reset")
             if self.previous_read:
                 self.mark("C_read", "burst")
             if done:
@@ -487,8 +493,10 @@ def resets(t):
     cfg = Config(1, 4, 1, True)
     buf = patterned(g, cfg)
     t.operation(cfg, buf)
+    # Drop a pending response on reset, then launch a read on the last reset edge.
+    t.edge(read=0)
     t.edge(rst=0, start=1, cfg=cfg)
-    t.edge(rst=0, start=1, cfg=cfg)
+    t.edge(rst=0, start=1, cfg=cfg, read=0)
     t.edge(start=1, cfg=cfg, read=0)
     t.wait_done()
     t.reads([0])

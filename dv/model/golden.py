@@ -1,4 +1,4 @@
-"""Purpose: Independent exact-integer model for SGEMM-SPEC 1.0.
+"""Purpose: Independent exact-integer model for SGEMM-SPEC 1.1.
 Parameters: Geometry, configuration and host buffers indexed by word address.
 Operation: Pack the host layout, evaluate GEMM and postprocess, and calculate
 the sampled completion cycle. No simulator dependency.

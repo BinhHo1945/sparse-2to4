@@ -75,18 +75,18 @@ Traceability **PASS**.
 | Configuration | Assertion | Attempts | Pass | Fail |
 |---|---|---:|---:|---:|
 | arr8 | A01 | 381 | 381 | 0 |
-| arr8 | A02 | 133529 | 133529 | 0 |
-| arr8 | A03 | 133529 | 133529 | 0 |
-| arr8 | A04 | 133529 | 133529 | 0 |
-| arr8 | A05 | 133910 | 133910 | 0 |
+| arr8 | A02 | 133539 | 133539 | 0 |
+| arr8 | A03 | 133539 | 133539 | 0 |
+| arr8 | A04 | 133539 | 133539 | 0 |
+| arr8 | A05 | 133920 | 133920 | 0 |
 | arr8 | A06 | 19584 | 19584 | 0 |
 | arr8 | A07 | 381 | 381 | 0 |
 | arr8 | A08 | 20260 | 20260 | 0 |
 | arr16 | A01 | 381 | 381 | 0 |
-| arr16 | A02 | 171634 | 171634 | 0 |
-| arr16 | A03 | 171634 | 171634 | 0 |
-| arr16 | A04 | 171634 | 171634 | 0 |
-| arr16 | A05 | 172015 | 172015 | 0 |
+| arr16 | A02 | 171644 | 171644 | 0 |
+| arr16 | A03 | 171644 | 171644 | 0 |
+| arr16 | A04 | 171644 | 171644 | 0 |
+| arr16 | A05 | 172025 | 172025 | 0 |
 | arr16 | A06 | 15280 | 15280 | 0 |
 | arr16 | A07 | 381 | 381 | 0 |
 | arr16 | A08 | 28163 | 28163 | 0 |
@@ -98,7 +98,7 @@ Traceability **PASS**.
 
 ## Coverage
 
-Required detailed bins hit 5241/5241.
+Required detailed bins hit 5244/5244.
 
 | Group | Observed bins | Required detailed bins hit |
 |---|---:|---:|
@@ -117,7 +117,7 @@ Required detailed bins hit 5241/5241.
 | C_pair | 5120 | 5120/5120 |
 | C_ports | 2 | 0/0 |
 | C_preserve | 3 | 0/0 |
-| C_read | 4 | 4/4 |
+| C_read | 7 | 7/7 |
 | C_reset | 65 | 6/6 |
 | C_round | 24 | 16/16 |
 | C_schedule | 6 | 6/6 |

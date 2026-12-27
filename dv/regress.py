@@ -353,7 +353,8 @@ def required_bins():
     bins.update(f"C_round/{sign}:{case}" for sign in ("pos", "neg") for case in ("exact", "below", "above", "tie_even", "tie_odd"))
     bins.update(f"C_write/{port}:{phase}" for port in "awip" for phase in ("idle", "busy", "start", "done", "start_done"))
     bins.update(f"C_output/{group}:{kind}" for group in ("sat", "clamp") for kind in ("low", "inside", "high"))
-    bins.update(f"C_read/{kind}" for kind in ("defined", "burst", "busy", "done"))
+    bins.update(f"C_read/{kind}" for kind in ("defined", "burst", "busy", "done",
+                                                     "reset_at_request", "reset_at_response", "first_after_reset"))
     bins.update(f"C_equiv/arr{arr}" for arr in CONFIGS)
     bins.add("C_reset/first_release_valid_after_abort")
     bins.update(f"C_schedule/{phase}" for phase in ("idle", "busy", "done_ok", "done_err", "accept_valid", "accept_invalid"))

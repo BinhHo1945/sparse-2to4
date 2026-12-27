@@ -70,6 +70,22 @@ def test_busy_writes_and_abort(arr):
     assert all(sample[4] == 0 for sample in list(samples(trace))[reset:])
 
 
+# A known word survives idle reset, but neither reset-overlap read is checked.
+@pytest.mark.parametrize("arr", [8, 16])
+def test_read_overlap_reset(arr):
+    trace = Trace(Geometry(arr), 1)
+    trace.y[0] = 0x5A
+    trace.edge(read=0)
+    trace.edge(rst=0)
+    trace.edge(rst=0, read=0)
+    trace.edge(read=0)
+    trace.edge()
+    assert [record[5:] for record in samples(trace)] == [(-1, 0)] * 4 + [(0, 0x5A)]
+    assert all(trace.cover[f"C_read/{kind}"] == 1 for kind in (
+        "reset_at_request", "reset_at_response", "first_after_reset",
+    ))
+
+
 # Ensure file records remain deterministic and fit their packed bus widths.
 @pytest.mark.parametrize("arr", [8, 16])
 def test_record_format_and_seed(tmp_path, arr):

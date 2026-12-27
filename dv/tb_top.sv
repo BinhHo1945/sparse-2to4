@@ -1,5 +1,5 @@
 // Purpose:
-//   Verify sparse_gemm_top against the frozen SGEMM-SPEC 1.0 at its ports.
+//   Verify sparse_gemm_top against the frozen SGEMM-SPEC 1.1 at its ports.
 // What this testbench checks:
 //   T01 Appendix A and normal timing. T02 all index pairs at every PE site.
 //   T03 tiling, masking, preservation and dense/sparse equivalence.

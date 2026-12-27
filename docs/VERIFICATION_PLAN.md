@@ -2,21 +2,22 @@
 
 | Field | Value |
 |---|---|
-| Specification | SGEMM-SPEC v1.0 (frozen) |
+| Specification | SGEMM-SPEC v1.1 (frozen) |
 | DUT | `sparse_gemm_top` |
-| Revision | 1.1 |
+| Revision | 1.2 |
 | Status | Planned |
 
 | Revision | Change |
 |---|---|
 | 1.0 | Initial full-scope plan |
 | 1.1 | Record tool validation and reset-read open point |
+| 1.2 | Map SPEC 1.1 reset-overlap read behavior |
 
 The terms SHALL, SHALL NOT, SHOULD and MAY follow RFC 2119.
 
 ## 1. Introduction
 
-DV shall verify the black-box accelerator and §12 host preprocessing. SGEMM-SPEC v1.0 shall arbitrate expected behavior. The verification plan shall link each requirement to stimulus, checking and coverage. The OpenTitan [DV methodology](https://opentitan.org/book/doc/contributing/dv/methodology/) and [testplanner](https://opentitan.org/book/util/dvsim/doc/testplanner/) provide structural references.
+DV shall verify the black-box accelerator and §12 host preprocessing. SGEMM-SPEC v1.1 shall arbitrate expected behavior. The verification plan shall link each requirement to stimulus, checking and coverage. The OpenTitan [DV methodology](https://opentitan.org/book/doc/contributing/dv/methodology/) and [testplanner](https://opentitan.org/book/util/dvsim/doc/testplanner/) provide structural references.
 
 ## 2. DUT and verification environment
 
@@ -70,7 +71,7 @@ Coverage family names are prefixed with `C_`. A dash in SVA denotes scoreboard, 
 | TIM-001 | Runtime latency across MB/NT/KT and short last row block | T01 T03 T06 T09 | A02 A03 | C_latency |
 | TIM-002 | §7.3 cycles 0, 1, 45, 46 and 47, exact busy interval and successful done | T01 T06 | A02 A03 | C_schedule |
 | TIM-003 | One completion per start, consecutive invalid results allowed, err only with done | T05 T06 | A03 A04 | C_schedule C_transition |
-| TIM-004 | §7.6 cycles c, c+1, c+2, back-to-back and done-cycle reads | T01 T06 T07 | A06 | C_read |
+| TIM-004 | §7.6 cycles c, c+1, c+2, back-to-back and done-cycle reads with reset released at both sample edges | T01 T06 T07 T08 | A06 | C_read |
 | TIM-005 | Sample all configuration only on acceptance | T06 T09 | A02 A03 | C_transition C_cfg_latch |
 | TIM-006 | Ignore start while busy, reaccept while idle or done | T06 T09 | A02 A03 | C_stress |
 | TIM-007 | Ignore busy writes to all four buffers, check current and reused contents | T07 T09 | A02 A03 | C_write |
@@ -85,6 +86,7 @@ Coverage family names are prefixed with `C_`. A dash in SVA denotes scoreboard, 
 | RST-004 | Idle reset preserves initialized A/W/I/P and Y | T08 | A01 | C_preserve |
 | RST-005 | Accept start at first released edge, after idle reset and abort | T08 | A02 A03 | C_reset |
 | RST-006 | No write enables during reset | T08 T10 | A07 | C_guard |
+| RST-007 | Suppress Y data checks when reset is asserted at request E or response E+1. Resume exact checks after release. | T08 T10 | A06 | C_read C_reset |
 | OBS-001 | Every ordered pair at every PE position, both array sizes | T02 | A03 | C_pair |
 | OBS-002 | Equivalent sparse and dense using the same pruned W | T03 T09 T10 | — | C_equiv |
 | OBS-003 | Control requantization, signed extremes and clamp through ports | T04 | — | C_round C_output |
@@ -113,7 +115,7 @@ Coverage family names are prefixed with `C_`. A dash in SVA denotes scoreboard, 
 | T05 | Invalid and held start | Seed initialized Y, apply invalid components singly and together, contiguous held starts, read back all initialized Y, recover with valid config. | TIM-003, ERR-001/002, TABLE-751 | 1 |
 | T06 | Start and read timing | All valid/invalid done-cycle transitions, start while busy, toggle all config fields, exact status and done-cycle read. | TIM-001–006/008/009, TABLE-751 | 1 |
 | T07 | Concurrent buffer access | Simultaneous write/start in idle and done cycles, corrupt writes while busy, reuse and read back. Issue busy reads, legal burst reads and verify untouched Y. | TIM-004/007–009, FUNC-008 | 1 |
-| T08 | Reset and recovery | Initial reset, idle reset with initialized data, abort early/middle/last busy cycle and at randomized offsets. Reload post-abort data, wait beyond old deadline, accept on release. | RST-001–006, KNOWN-001 | 10 |
+| T08 | Reset and recovery | Initial reset, idle reset with initialized data, abort early/middle/last busy cycle and at randomized offsets. Reload post-abort data, wait beyond old deadline, accept on release. Drive Y reads across each reset overlap and check the first defined response after release. | RST-001–007, KNOWN-001 | 10 |
 | T09 | Weighted random and soak | Mix mode and size boundaries, operand classes, rounding and clamp choices, invalid starts, random idle gaps, busy start/write/read, and abort/reload. Check every defined response. | FUNC-001/003/004, TIM-001/005–007, RST-002/003, OBS-002 | 10 |
 | T10 | Host and tools | Exhaustively check 8-bit product subdomain or bounds with exact integer arithmetic. Cross-check host algorithm, model examples, modular wrap, layout and latency. Compile and lint both ARR builds. | HOST-001–003, NUM-002, CON-001–003, ERR-003, EX-A1–A3 | 1 |
 
@@ -126,7 +128,7 @@ Coverage family names are prefixed with `C_`. A dash in SVA denotes scoreboard, 
 | A03 | Done and err match the pending valid/invalid deadline, including reset flush and consecutive accepted starts | TIM-001/002/003/005–008, ERR-001/002, FUNC-005/006, RST-002/005 |
 | A04 | Err implies done and done excludes busy | TIM-003, ERR-002 |
 | A05 | Sampled status is known, including during reset | KNOWN-001, RST-001 |
-| A06 | A defined read of initialized Y has known data at E+1. The scoreboard shall compare the exact word at E+1. | TIM-004, KNOWN-001 |
+| A06 | A defined read of initialized Y has known data at E+1 when reset is released at both edges. The scoreboard shall compare the exact word at E+1. | TIM-004, RST-007, KNOWN-001 |
 | A07 | Host drives no writes during reset | RST-006 |
 | A08 | Host presents only in-range enabled write addresses | ERR-003 |
 
@@ -142,7 +144,7 @@ Each property shall count antecedents and non-vacuous pass/fail results. Reset s
 | C_sign, C_width | Zero, ordinary, signed endpoints, product sign pairs; 17-bit positive group sum; bias sum outside INT32; large exact multiplication; model-only positive/negative modulo wrap |
 | C_round, C_output | Shift 0/1/31/32/62/63; signed below/tie-even/tie-odd/above classes; saturation and clamp low/interior/high, equal/reversed bounds; mode × operand class × output class where reachable |
 | C_latency, C_schedule, C_transition | Predicted versus observed deadline; single/multiple tiles; idle, busy, done; all four previous/next valid/invalid transitions; consecutive invalid edges |
-| C_read, C_write, C_stress, C_cfg_latch | Done read, burst, read gap, ignored busy read; each write port × idle/busy/start/done; busy start; config churn |
+| C_read, C_write, C_stress, C_cfg_latch | Done read, burst, read gap, ignored busy read, reset at request, reset at response, first read after reset; each write port × idle/busy/start/done; busy start; config churn |
 | C_invalid, C_reset, C_preserve | Invalid axis × zero/above max; combined invalid; reset idle/early/middle/last/random; first released start; inactive Y preserved |
 | C_guard, C_host, C_example, C_known | Host address and reset guards; ties, zeros and partial compressed groups; each worked example; known status and initialized reads |
 
@@ -170,7 +172,6 @@ Sign-off shall require both ARR configurations to pass the full suite, every ass
 |---|---|
 | §5 internal load, swap, skew and post timing | Verify the external deadline and all Y results. Internal boundaries cannot be observed directly. |
 | §8 post-abort and §7.2 TIM-009 Y data | Check control and recovery only until initialized, defined reads resume. |
-| §3.2, §7.2 TIM-004 and §8 reset-time read requests | Specify whether a Y read sampled during reset is accepted. TIM-004 conditions a response on idle busy, and §§3.2 and 8 define reset status and buffer behavior. The suite issues read requests outside reset. |
 | §10 CON-001 synthesizability and internal latch absence | Use permitted lint evidence. Full synthesis and direct internal inspection are outside scope. |
 | §10 CON-004 physical reset implementation | Test observable retention and independence from uninitialized masked words. Physical register reset structure cannot be inspected. |
 | §11 RTL-side basic tests | RTL team acceptance evidence. Isolation precludes opening the RTL-side tests. |
